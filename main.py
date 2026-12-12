@@ -23,6 +23,7 @@ def find(x):
 
 total = 0
 taken = 0
+need = n - 1
 for w, u, v in edges:
     ru, rv = find(u), find(v)
     if ru != rv:
@@ -32,9 +33,9 @@ for w, u, v in edges:
         size[ru] += size[rv]
         total += w
         taken += 1
-        if taken == n - 1:
+        if taken == need:
             break
 
-answer = total if taken == max(n - 1, 0) else -1
+answer = total if taken == max(need, 0) else -1
 with open("/output/" + name[:-2] + "out", "w") as fh:
     fh.write(str(answer) + "\n")
